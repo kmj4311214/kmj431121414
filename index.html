@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-CCTYC 유아 종합 창의성 검사</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1 class="logo">
+                    <span class="icon">🎨</span>
+                    K-CCTYC 유아 창의성 검사
+                </h1>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">0%</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Home Screen -->
+            <section id="homeScreen" class="screen active">
+                <div class="container">
+                    <div class="hero">
+                        <h2 class="hero-title">아이의 창의력을 발견해보세요!</h2>
+                        <p class="hero-description">
+                            K-CCTYC는 유아의 창의적 사고능력을 종합적으로 평가하는 검사입니다.
+                            언어적 창의성과 도형적 창의성을 통해 아이의 잠재력을 확인할 수 있습니다.
+                        </p>
+                        <div class="features">
+                            <div class="feature-card">
+                                <div class="feature-icon">💭</div>
+                                <h3>언어적 창의성</h3>
+                                <p>용도, 개선, 상상 검사를 통한 언어적 사고력 평가</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🎨</div>
+                                <h3>도형적 창의성</h3>
+                                <p>그림 그리기를 통한 시각적 창의력 평가</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">📊</div>
+                                <h3>종합 분석</h3>
+                                <p>유창성, 융통성, 독창성, 정교성 4개 영역 분석</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="showScreen('childInfoScreen')">
+                            검사 시작하기
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Child Information Screen -->
+            <section id="childInfoScreen" class="screen">
+                <div class="container">
+                    <div class="form-container">
+                        <h2 class="screen-title">아동 정보 입력</h2>
+                        <form id="childInfoForm" class="child-form">
+                            <div class="form-group">
+                                <label for="childName">아동 이름 *</label>
+                                <input type="text" id="childName" name="childName" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="childAge">나이 *</label>
+                                    <select id="childAge" name="childAge" required>
+                                        <option value="">선택하세요</option>
+                                        <option value="3">3세</option>
+                                        <option value="4">4세</option>
+                                        <option value="5">5세</option>
+                                        <option value="6">6세</option>
+                                        <option value="7">7세</option>
+                                        <option value="8">8세</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="childGender">성별 *</label>
+                                    <select id="childGender" name="childGender" required>
+                                        <option value="">선택하세요</option>
+                                        <option value="male">남자</option>
+                                        <option value="female">여자</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="childBirth">생년월일</label>
+                                <input type="date" id="childBirth" name="childBirth">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="guardianName">보호자 이름</label>
+                                <input type="text" id="guardianName" name="guardianName">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="guardianPhone">보호자 연락처</label>
+                                <input type="tel" id="guardianPhone" name="guardianPhone">
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" onclick="showScreen('homeScreen')">
+                                    이전
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    다음 단계
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Verbal Tests Screen -->
+            <section id="verbalTestsScreen" class="screen">
+                <div class="container">
+                    <div class="test-container">
+                        <div class="test-header">
+                            <h2 class="screen-title">언어적 창의성 검사</h2>
+                            <div class="timer" id="verbalTimer">10:00</div>
+                        </div>
+
+                        <!-- Usage Test -->
+                        <div id="usageTest" class="test-section active">
+                            <h3>용도 검사</h3>
+                            <p class="test-instruction">
+                                신문지를 어떻게 사용할 수 있을까요? 가능한 많은 방법을 생각해보세요.
+                            </p>
+                            <div class="response-area">
+                                <textarea id="usageResponses" placeholder="예: 글을 읽는다, 포장지로 사용한다..."></textarea>
+                                <div class="response-count">응답 개수: <span id="usageCount">0</span></div>
+                            </div>
+                            <button class="btn btn-primary" onclick="nextVerbalTest()">다음</button>
+                        </div>
+
+                        <!-- Improvement Test -->
+                        <div id="improvementTest" class="test-section">
+                            <h3>개선 검사</h3>
+                            <p class="test-instruction">
+                                장난감 자동차를 더 재미있고 좋게 만들려면 어떻게 해야 할까요?
+                            </p>
+                            <div class="response-area">
+                                <textarea id="improvementResponses" placeholder="예: 더 빠르게 만든다, 소리가 나게 한다..."></textarea>
+                                <div class="response-count">응답 개수: <span id="improvementCount">0</span></div>
+                            </div>
+                            <button class="btn btn-primary" onclick="nextVerbalTest()">다음</button>
+                        </div>
+
+                        <!-- Imagination Test -->
+                        <div id="imaginationTest" class="test-section">
+                            <h3>상상 검사</h3>
+                            <p class="test-instruction">
+                                만약 구름 위를 걸을 수 있다면 어떤 일이 일어날까요?
+                            </p>
+                            <div class="response-area">
+                                <textarea id="imaginationResponses" placeholder="예: 하늘을 날아다닐 수 있다, 새들과 친구가 된다..."></textarea>
+                                <div class="response-count">응답 개수: <span id="imaginationCount">0</span></div>
+                            </div>
+                            <button class="btn btn-primary" onclick="showScreen('drawingTestsScreen')">도형 검사로</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Drawing Tests Screen -->
+            <section id="drawingTestsScreen" class="screen">
+                <div class="container">
+                    <div class="drawing-container">
+                        <div class="test-header">
+                            <h2 class="screen-title">도형적 창의성 검사</h2>
+                            <div class="timer" id="drawingTimer">15:00</div>
+                        </div>
+
+                        <!-- Drawing Tools -->
+                        <div class="drawing-tools">
+                            <div class="tool-group">
+                                <label>브러시 크기:</label>
+                                <input type="range" id="brushSize" min="1" max="20" value="5">
+                                <span id="brushSizeValue">5</span>
+                            </div>
+                            <div class="tool-group">
+                                <label>색상:</label>
+                                <div class="color-palette">
+                                    <div class="color-option active" data-color="#000000" style="background: #000000;"></div>
+                                    <div class="color-option" data-color="#FF0000" style="background: #FF0000;"></div>
+                                    <div class="color-option" data-color="#00FF00" style="background: #00FF00;"></div>
+                                    <div class="color-option" data-color="#0000FF" style="background: #0000FF;"></div>
+                                    <div class="color-option" data-color="#FFFF00" style="background: #FFFF00;"></div>
+                                    <div class="color-option" data-color="#FF00FF" style="background: #FF00FF;"></div>
+                                    <div class="color-option" data-color="#00FFFF" style="background: #00FFFF;"></div>
+                                    <div class="color-option" data-color="#FFA500" style="background: #FFA500;"></div>
+                                </div>
+                            </div>
+                            <div class="tool-group">
+                                <button class="btn btn-tool" onclick="clearCanvas()">지우기</button>
+                                <button class="btn btn-tool" onclick="undoCanvas()">되돌리기</button>
+                            </div>
+                        </div>
+
+                        <!-- Shape Completion Test -->
+                        <div id="shapeCompletionTest" class="drawing-test active">
+                            <h3>도형 완성 검사</h3>
+                            <p class="test-instruction">아래의 불완전한 도형을 완성하여 의미있는 그림을 만들어보세요.</p>
+                            <canvas id="shapeCanvas" width="600" height="400"></canvas>
+                            <button class="btn btn-primary" onclick="nextDrawingTest()">다음</button>
+                        </div>
+
+                        <!-- Shape Construction Test -->
+                        <div id="shapeConstructionTest" class="drawing-test">
+                            <h3>도형 구성 검사</h3>
+                            <p class="test-instruction">주어진 도형들을 사용하여 그림을 만들어보세요.</p>
+                            <canvas id="constructionCanvas" width="600" height="400"></canvas>
+                            <button class="btn btn-primary" onclick="nextDrawingTest()">다음</button>
+                        </div>
+
+                        <!-- Line Addition Test -->
+                        <div id="lineAdditionTest" class="drawing-test">
+                            <h3>선 추가 검사</h3>
+                            <p class="test-instruction">선을 추가하여 의미있는 그림을 완성해보세요.</p>
+                            <canvas id="lineCanvas" width="600" height="400"></canvas>
+                            <button class="btn btn-primary" onclick="showScreen('resultsScreen')">결과 보기</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="resultsScreen" class="screen">
+                <div class="container">
+                    <div class="results-container">
+                        <h2 class="screen-title">검사 결과</h2>
+                        
+                        <div class="child-info-summary">
+                            <h3>아동 정보</h3>
+                            <div id="childSummary"></div>
+                        </div>
+
+                        <div class="results-grid">
+                            <div class="result-card">
+                                <h3>언어적 창의성</h3>
+                                <div class="score-display">
+                                    <div class="score-circle">
+                                        <span id="verbalScore">0</span>
+                                        <small>/100</small>
+                                    </div>
+                                </div>
+                                <div class="score-breakdown">
+                                    <div class="score-item">
+                                        <span>유창성</span>
+                                        <div class="score-bar">
+                                            <div class="score-fill" id="verbalFluency"></div>
+                                        </div>
+                                    </div>
+                                    <div class="score-item">
+                                        <span>융통성</span>
+                                        <div class="score-bar">
+                                            <div class="score-fill" id="verbalFlexibility"></div>
+                                        </div>
+                                    </div>
+                                    <div class="score-item">
+                                        <span>독창성</span>
+                                        <div class="score-bar">
+                                            <div class="score-fill" id="verbalOriginality"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="result-card">
+                                <h3>도형적 창의성</h3>
+                                <div class="score-display">
+                                    <div class="score-circle">
+                                        <span id="figuraScore">0</span>
+                                        <small>/100</small>
+                                    </div>
+                                </div>
+                                <div class="score-breakdown">
+                                    <div class="score-item">
+                                        <span>유창성</span>
+                                        <div class="score-bar">
+                                            <div class="score-fill" id="figuraFluency"></div>
+                                        </div>
+                                    </div>
+                                    <div class="score-item">
+                                        <span>융통성</span>
+                                        <div class="score-bar">
+                                            <div class="score-fill" id="figuraFlexibility"></div>
+                                        </div>
+                                    </div>
+                                    <div class="score-item">
+                                        <span>독창성</span>
+                                        <div class="score-bar">
+                                            <div class="score-fill" id="figuraOriginality"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recommendations">
+                            <h3>개발 권장사항</h3>
+                            <div id="recommendationsList"></div>
+                        </div>
+
+                        <div class="result-actions">
+                            <button class="btn btn-secondary" onclick="exportResults()">결과 저장</button>
+                            <button class="btn btn-primary" onclick="restartTest()">다시 검사하기</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
